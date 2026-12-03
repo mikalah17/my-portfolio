@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikalah Quisumbing | Portfolio</title>
+<!-- fonts load from style.css -->
+<link rel="stylesheet" href="style.css">
+<style>
+  /* single goals block: centered, compact, overrides the old side-by-side layout */
+  .goal.goal-single{display:block;max-width:720px;margin:0 auto;padding:28px 32px;text-align:center}
+  .goal.goal-single .goal-quote{font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.6;margin:0;max-width:none;width:auto}
+</style>
+</head>
+<body>
+
+  <!-- INTRO -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introStars"></canvas>
+  <div class="intro-aurora"></div>
+  <div class="intro-planet"></div>
+
+    <div class="intro-rockets">
+    <i class="rkt stray"></i>
+  </div>
+
+  <div class="intro-core">
+    <svg class="intro-orbit" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet">
+      <path id="orbitPath" d="M50,150 a450,110 0 1,0 900,0 a450,110 0 1,0 -900,0" />
+      <circle r="6"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
+    </svg>
+
+    <p class="layer mono intro-label">Initiating descent</p>
+    <div class="intro-name">
+      <span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">k</span><span style="--i:3">a</span><span style="--i:4">l</span><span style="--i:5">a</span><span style="--i:6">h</span>
+    </div>
+        <div class="intro-bar"><i id="introBar"></i></div>
+    <p class="intro-count mono"><span id="introPct">0</span>% · <span id="introStatus">Scanning orbit</span></p>
+    <p class="intro-skip mono">click anywhere to skip</p>
+  </div>
+</div>
+
+<!-- BACKGROUND LAYERS -->
+<div class="sky" id="sky"></div>
+<div class="aurora" id="aurora"></div>
+<div class="space" id="space"><canvas id="stars"></canvas><i class="meteor"></i><i class="meteor m2"></i></div>
+<div class="clouds" id="clouds"></div>
+
+<!-- NAV + ALTITUDE HUD -->
+<header class="nav">
+  <div class="nav-inner mono">
+    <a class="logo" href="#hero">mikalah</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#reel">Highlights</a>
+      <a href="#projects">Projects</a>
+      <a href="#goal">Goals</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hud mono">
+  <small>Altitude</small>
+  <b id="alt">10,000 km</b>
+  <span id="layer">Exosphere</span>
+  <div class="gauge"><i id="gauge"></i></div>
+</div>
+
+<!-- 01 HERO / EXOSPHERE -->
+<section id="hero" data-layer="Exosphere" data-alt="10000">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="porthole">
+        <div class="ring">
+          <div class="glass">
+            <!-- your photo: saved in the media folder as photo.jpg (or change the name here) -->
+            <img src="media/photo.jpg" alt="Mika">
+          </div>
+        </div>
+        <img class="patrick" src="media/patrick.gif" alt="">
+      </div>
+
+      <div class="hero-text">
+        <p class="layer mono">01 / Exosphere · 10,000 km</p>
+        <div class="status mono"><i></i> Open to opportunities</div>
+        <p class="hello">Hello! My name is</p>
+        <h1>Mikalah</h1>
+        <p class="lede">I'm a Computer Science student who enjoys building web applications, exploring ideas, and turning them into something useful.</p>
+        <div class="cta">
+          <a class="btn" href="#about">Start descent ↓</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="planet"></div>
+</section>
+
+<!-- 02 PERSONAL INFO / THERMOSPHERE -->
+<section id="about" data-layer="Thermosphere" data-alt="600">
+  <div class="wrap">
+    <p class="layer mono reveal">02 / Thermosphere · 600 km</p>
+    <h2 class="reveal">About me</h2>
+    <div class="about reveal">
+      <div class="panel about-text">
+        <p>Hello! I'm Annette Mikalah Alconaba, a third-year Computer Science student from the Philippines and an aspiring Full-Stack Developer.</p>
+        <p>I enjoy exploring new technologies, building web applications, and developing solutions to everyday problems. I'm passionate about both front-end and back-end development and continuously work to expand my knowledge and improve my skills. I'm always eager to learn, take on new challenges, and grow as a developer, all while striving to create meaningful solutions.</p>
+      </div>
+      <div class="panel facts">
+        <div class="fact"><small class="mono">Full name</small><b>Annette Mikalah Alconaba</b></div>
+        <!-- age is filled in automatically by script.js from the birthday -->
+        <div class="fact"><small class="mono">Age</small><b><span id="age">20</span> years old</b></div>
+        <div class="fact"><small class="mono">Birthday</small><b>December 17, 2005</b></div>
+        <div class="fact"><small class="mono">Location</small><b>Quezon City, Philippines</b></div>
+        <div class="fact"><small class="mono">Interests</small><b>Gaming, creating digital art, and making music</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 EDUCATIONAL ATTAINMENT / KARMAN LINE -->
+<section id="education" data-layer="Karman line" data-alt="100">
+  <div class="wrap">
+    <p class="layer mono reveal">03 / Karman line · 100 km</p>
+    <h2 class="reveal">Educational attainment</h2>
+    <!-- To add more rows (like years for senior high), copy one edu-row block and edit it -->
+    <div class="edu reveal">
+      <div class="edu-row panel current">
+        <span class="when mono">2024 – Present</span>
+        <div>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p>Quezon City University </p>
+        </div>
+      </div>
+      <div class="edu-row panel">
+        <span class="when mono">2022 - 2024</span>
+        <div>
+          <h3>STEM - Senior High School</h3>
+          <p>Our Lady of Fatima University</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFFILIATIONS (hidden for now): to show this block, remove the comment
+         markers on the line above "div class=affil" and on the line after it.
+         Copy an affil-card to add more organizations. -->
+    <!--
+    <div class="affil reveal">
+      <h3 class="mono">Affiliations</h3>
+      <div class="affil-list">
+        <div class="affil-card panel"><b>Organization name</b><p>Your role · Year – Present</p></div>
+      </div>
+    </div>
+    -->
+    
+  </div>
+</section>
+
+<!-- 04 SKILLS / MESOSPHERE -->
+<section id="skills" data-layer="Mesosphere" data-alt="85">
+  <div class="wrap">
+    <p class="layer mono reveal">04 / Mesosphere · 85 km</p>
+    <h2 class="reveal">Skills</h2>
+    <div class="cards reveal">
+      <div class="skill-card panel">
+        <span class="num mono">01</span>
+        <svg viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="60" rx="8"/><path d="M12 38h76"/><path d="M34 56l-8 8 8 8M66 56l8 8-8 8M54 52l-8 24"/></svg>
+        <h3>Web Development</h3>
+        <p>Building websites and web apps, from the pages people see to the server and data working behind them.</p>
+      </div>
+      <div class="skill-card panel">
+        <span class="num mono">02</span>
+        <svg viewBox="0 0 100 100"><ellipse cx="50" cy="26" rx="30" ry="12"/><path d="M20 26v48c0 7 13 12 30 12s30-5 30-12V26"/><path d="M20 50c0 7 13 12 30 12s30-5 30-12"/></svg>
+        <h3>Databases</h3>
+        <p>Designing and managing the databases that store, organize and look up an app's information.</p>
+      </div>
+      <div class="skill-card panel">
+        <span class="num mono">03</span>
+        <svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="10"/><path d="M28 40l12 10-12 10M48 64h22"/></svg>
+        <h3>Desktop Apps</h3>
+        <p>Making programs that run on a computer, like handy utilities and visual simulations of how computers work.</p>
+      </div>
+    </div>
+
+    <div class="stack reveal">
+      <div class="row panel">
+        <h3 class="mono">Languages</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">VB.NET</span><span class="tag">SQL</span><span class="tag">HTML / CSS</span></div>
+      </div>
+      <div class="row panel">
+        <h3 class="mono">Databases</h3>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">Oracle</span></div>
+      </div>
+      <div class="row panel">
+        <h3 class="mono">Tools &amp; design</h3>
+        <div class="tags"><span class="tag">Git &amp; GitHub</span><span class="tag">Visual Studio Code</span><span class="tag">MySQL Workbench</span><span class="tag">Figma</span><span class="tag">Cisco Packet Tracer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 HIGHLIGHTS / STRATOSPHERE (scroll deck, data in script.js) -->
+<section id="reel" data-layer="Stratosphere" data-alt="50">
+  <div class="wrap">
+    <div class="pin">
+      <div class="panel reel-panel">
+        <p class="layer mono">05 / Stratosphere · 50 km</p>
+        <h2>Highlights</h2>
+        <div class="stage" id="stage"></div>
+        <p class="hint mono">↓ keep falling</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PROJECTS / TROPOSPHERE -->
+<section id="projects" class="tone-light" data-layer="Troposphere" data-alt="12">
+  <div class="wrap">
+    <p class="layer mono reveal">06 / Troposphere · 12 km</p>
+    <h2 class="reveal">Projects</h2>
+    <div class="tabs reveal" id="tabs" role="tablist"></div>
+    <article class="folder reveal" id="folder"></article>
+  </div>
+</section>
+
+<!-- 07 GOALS IN LIFE / CLOUD LEVEL -->
+<section id="goal" class="tone-light" data-layer="Cloud level" data-alt="3">
+  <div class="wrap">
+    <p class="layer mono reveal">07 / Cloud level · 3 km</p>
+    <h2 class="reveal">Goals in life</h2>
+    <div class="panel goal goal-single reveal">
+      <p class="goal-quote">I'm working toward finishing my studies while I keep building, learning, and creating products that anyone can use. Someday, I hope to grow into a software engineer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CONTACT / GROUND -->
+<section id="contact" class="tone-light" data-layer="Ground level" data-alt="0">
+  <div class="wrap">
+    <p class="layer mono reveal">08 / Touchdown · 0 m</p>
+    <div class="panel contact reveal">
+      <p class="mono">Got something in mind?</p>
+      <a class="big" href="mailto:mikalahquisumbing@gmail.com">mikalahquisumbing@gmail.com ↗</a>
+      <div class="links mono">
+        <a href="https://github.com/mikalah17" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <!-- Replace your-profile with your real LinkedIn name -->
+        <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="hill"><p class="copy mono">© 2026 Annette Mikalah Quisumbing. All rights reserved. · safe landings!</p></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

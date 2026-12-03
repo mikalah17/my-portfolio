@@ -1,0 +1,660 @@
+/* Font loads from here, so index.html doesn't need to change.
+   (You can delete the old <link href="...fonts.googleapis.com..."> line there.) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+:root {
+  --ink: #1b2250;
+  --lime: #d6ee7a;
+  --blue: #5b7cff;
+  --coral: #ff8f73;
+
+  --fg: #f3f6ff;
+  --muted: rgba(243, 246, 255, .72);
+  --panel: rgba(255, 255, 255, .1);
+  --edge: rgba(255, 255, 255, .22);
+  --line: rgba(255, 255, 255, .3);
+  --accent: var(--lime);
+  --accent-ink: var(--ink);
+  --hover: var(--lime);
+
+  --glass-dark: rgba(20, 28, 80, .45);
+  --shadow: 0 20px 50px rgba(20, 30, 90, .28);
+
+  /* the soft white wash that pastels every colored card (folders, slides, tabs) */
+  --wash: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16));
+
+  --r-lg: 30px;
+  --r-md: 20px;
+  --r-pill: 999px;
+
+  --font-ui: 'Nunito', system-ui, sans-serif;
+  --font-label: var(--font-ui);
+  --ease: .3s ease;
+}
+
+.tone-light {
+  --fg: #1b2250;
+  --muted: rgba(27, 34, 80, .68);
+  --panel: rgba(255, 255, 255, .6);
+  --edge: rgba(255, 255, 255, .9);
+  --line: rgba(27, 34, 80, .16);
+  --accent: var(--blue);
+  --accent-ink: #fff;
+  --hover: var(--coral);
+  --shadow: 0 20px 50px rgba(70, 110, 190, .2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  font-family: var(--font-ui);
+  font-size: 1.08rem; line-height: 1.65;
+  color: var(--fg); background: #0a0f33;
+  overflow-x: clip;
+}
+
+/* small labels: soft and friendly, not techy */
+.mono, .tabbtn, .folder .date, .folder .view, .shot {
+  font-family: var(--font-label);
+  font-weight: 700; letter-spacing: .04em; font-size: .82rem;
+}
+
+/* =========================================================
+   BACKGROUND LAYERS
+   ========================================================= */
+.sky {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(var(--top, #000207), var(--bot, #070b2a));
+}
+.aurora {
+  position: fixed; left: 0; right: 0; top: -10%; height: 70vh; z-index: 1;
+  opacity: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(44px);
+  background:
+    radial-gradient(60% 80% at 25% 40%, rgba(110, 255, 205, .34), transparent 70%),
+    radial-gradient(50% 70% at 75% 30%, rgba(190, 130, 255, .34), transparent 70%);
+  animation: sway 14s ease-in-out infinite alternate;
+}
+@keyframes sway { to { transform: translateX(6%) scaleY(1.15); } }
+
+.space { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.space canvas { display: block; width: 100%; height: 100%; }
+.meteor {
+  position: absolute; top: 12%; left: 72%; width: 120px; height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  transform: rotate(-35deg); opacity: 0;
+  animation: meteor 7s linear infinite;
+}
+.meteor.m2 { top: 32%; left: 34%; width: 90px; animation-delay: 3.5s; }
+@keyframes meteor {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
+  3% { opacity: 1; }
+  12% { opacity: 0; transform: translate(-340px, 240px) rotate(-35deg); }
+  100% { opacity: 0; }
+}
+
+/* drifting clouds behind the content: blurred so they read as vapor, not shapes */
+.clouds { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; opacity: 0; }
+.cloud {
+  position: absolute; left: 0; top: 0; width: 280px; height: 80px; will-change: transform;
+  filter: blur(7px) drop-shadow(0 18px 30px rgba(90, 130, 220, .22));
+}
+.cloud i { position: absolute; background: #fff; opacity: .8; }
+.cloud i:nth-child(1) { left: 0; bottom: 0; width: 280px; height: 70px; border-radius: 40px; }
+.cloud i:nth-child(2) { left: 40px; bottom: 22px; width: 120px; height: 120px; border-radius: 50%; }
+.cloud i:nth-child(3) { left: 125px; bottom: 22px; width: 100px; height: 90px; border-radius: 50%; }
+
+/* MIST: soft cloud banks that float IN FRONT of the page (above content,
+   below nav/HUD), so scrolling feels like moving through clouds.
+   Gets thicker the lower you fall. */
+body::before, body::after {
+  content: ""; position: fixed; z-index: 40; pointer-events: none;
+  inset: -25%; filter: blur(46px); opacity: .4;
+}
+body::before {
+  background:
+    radial-gradient(34% 22% at 18% 30%, rgba(255, 255, 255, .85), transparent 70%),
+    radial-gradient(40% 24% at 78% 22%, rgba(255, 255, 255, .7), transparent 70%),
+    radial-gradient(36% 22% at 50% 80%, rgba(240, 248, 255, .8), transparent 70%);
+  animation: mistA 70s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(38% 20% at 70% 65%, rgba(255, 255, 255, .8), transparent 70%),
+    radial-gradient(30% 20% at 25% 75%, rgba(235, 245, 255, .75), transparent 70%),
+    radial-gradient(42% 18% at 55% 12%, rgba(255, 255, 255, .6), transparent 70%);
+  animation: mistB 95s ease-in-out infinite alternate;
+}
+@keyframes mistA { from { transform: translate3d(-9%, 2%, 0); } to { transform: translate3d(9%, -3%, 0); } }
+@keyframes mistB { from { transform: translate3d(8%, -2%, 0); } to { transform: translate3d(-10%, 3%, 0); } }
+@keyframes mistLevel { from { opacity: .12; } 55% { opacity: .35; } to { opacity: .62; } }
+@supports (animation-timeline: scroll()) {
+  body::before { animation: mistA 70s ease-in-out infinite alternate, mistLevel linear both; animation-timeline: auto, scroll(root); }
+  body::after  { animation: mistB 95s ease-in-out infinite alternate, mistLevel linear both; animation-timeline: auto, scroll(root); }
+}
+
+/* =========================================================
+   LAYOUT + SHARED PIECES
+   ========================================================= */
+section { position: relative; z-index: 3; padding: 6rem 0; color: var(--fg); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); position: relative; z-index: 2; }
+
+.layer { display: flex; align-items: center; gap: .8rem; color: var(--muted); margin-bottom: 1rem; }
+.layer::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--accent); }
+
+h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
+  margin-bottom: 2.5rem;
+}
+h2::after, .logo::after {
+  content: ""; display: inline-block;
+  width: .2em; height: .2em; margin-left: .08em;
+  background: var(--accent); border-radius: 50%;
+}
+.logo::after { background: var(--lime); }
+
+h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
+
+.panel, .nav-inner, .hud, .status {
+  backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 30px rgba(20, 30, 90, .08);
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+}
+
+.tag {
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  padding: .3rem 1.05rem; font-weight: 600; font-size: .95rem;
+  background: var(--panel); transition: all .25s;
+}
+.tag:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: translateY(-2px); }
+
+/* =========================================================
+   COLORED CARDS (project folders + highlight slides + tabs)
+   One shared look: the same wash, border, radius, shadow and tag style.
+   --bg / --fg come from script.js (the shared palette).
+   ========================================================= */
+.folder, .slide, .tabbtn {
+  background: var(--wash), var(--bg);
+  color: var(--fg);
+}
+.folder, .slide {
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.folder .tag, .slide .tag {
+  border-color: currentColor; color: inherit; background: transparent;
+  font-size: .85rem; padding: .15rem .85rem;
+}
+.folder .tag:hover, .slide .tag:hover {
+  background: transparent; color: inherit; border-color: currentColor; transform: none;
+}
+
+/* =========================================================
+   NAV + HUD
+   ========================================================= */
+.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 60; padding: 0 clamp(1rem, 4vw, 2rem); pointer-events: none; }
+.nav-inner {
+  pointer-events: auto;
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .6rem 1.5rem; border-radius: var(--r-pill);
+  color: #fff; background: var(--glass-dark);
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+.logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+.nav nav { display: flex; gap: 1.6rem; }
+.nav nav a { color: rgba(255, 255, 255, .85); text-decoration: none; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav nav a:hover { color: #fff; border-color: var(--lime); }
+
+.hud {
+  position: fixed; left: 16px; bottom: 16px; z-index: 60;
+  min-width: 160px; padding: .75rem 1rem; border-radius: var(--r-md);
+  color: #fff; background: var(--glass-dark);
+  border: 1px solid rgba(255, 255, 255, .25);
+  display: grid; gap: .15rem;
+}
+.hud small { opacity: .65; font-size: .7rem; }
+.hud b { font-size: 1.2rem; font-weight: 800; color: var(--lime); }
+.hud span { font-size: .75rem; opacity: .9; }
+.gauge { height: 4px; background: rgba(255, 255, 255, .2); border-radius: 4px; overflow: hidden; margin-top: .4rem; }
+.gauge i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--lime); }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero {
+  min-height: 100vh; padding: 8rem 0 calc(24vw + 2rem); overflow: hidden;
+  /* fade the bottom of the hero (and the planet in it) into the sky behind,
+     so there's no hard cut where the next section starts */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - max(90px, 17vw)), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - max(90px, 17vw)), transparent 100%);
+}
+.hero-grid { display: grid; grid-template-columns: 320px 1fr; gap: 4.5rem; align-items: center; }
+
+.porthole { position: relative; width: 320px; aspect-ratio: 1; }
+.ring {
+  position: relative; width: 100%; height: 100%; border-radius: 50%; padding: 16px;
+  background: linear-gradient(145deg, #f4f6fd, #a3acc7 55%, #d6dbec);
+  box-shadow: 0 24px 60px rgba(10, 20, 80, .45), 0 0 0 1px rgba(255, 255, 255, .3);
+}
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px dotted rgba(60, 70, 120, .45); }
+.glass {
+  position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 25%, #2a3a8c, #0b1235 70%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .6);
+}
+.glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 255, 255, .25), transparent 40%); pointer-events: none; }
+.glass img { width: 100%; height: 100%; object-fit: cover; }
+.sketch { width: 62%; }
+.sketch path {
+  fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round;
+  stroke-dasharray: 700; stroke-dashoffset: 700;
+  animation: draw 2.5s ease forwards;
+}
+.sketch path:nth-child(2) { animation-delay: .5s; }
+.sketch path:nth-child(3) { animation-delay: 1s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.patrick {
+  position: absolute; right: -46px; bottom: -30px; width: 165px; height: auto;
+  image-rendering: pixelated; pointer-events: none;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .4));
+  animation: drift 8s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(10px, -18px) rotate(6deg); }
+}
+
+.status {
+  display: inline-flex; align-items: center; gap: .7rem;
+  padding: .45rem 1.15rem; border-radius: var(--r-pill);
+  background: var(--panel); border: 1px solid var(--edge);
+}
+.status i {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(214, 238, 122, .3);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(214, 238, 122, .08); } }
+
+.hello {
+  font-size: 1.5rem; font-weight: 700; color: var(--muted);
+  margin-top: 1.4rem;
+}
+h1 {
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-weight: 800; letter-spacing: -.035em; line-height: .95;
+  margin: .2rem 0 1.2rem;
+  /* starlight fill: mostly white so it stays easy to read, with a slow drift of
+     the same aurora colors (violet and mint) that glow in the sky behind it */
+  background: linear-gradient(100deg, #ffffff 0%, #f1f3ff 30%, #d9c8ff 52%, #b9f5e0 74%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(170, 150, 255, .35));
+  animation: starlight 14s ease-in-out infinite alternate;
+}
+@keyframes starlight { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* a little four-point star twinkling at the end of the name */
+h1::after {
+  content: ""; display: inline-block; vertical-align: top;
+  width: .2em; height: .2em; margin: .04em 0 0 .1em;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  -webkit-text-fill-color: initial;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .45; transform: scale(.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+.lede { max-width: 44ch; font-size: 1.2rem; color: var(--muted); }
+
+.cta { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
+.btn {
+  padding: .85rem 1.6rem; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink);
+  text-decoration: none; font-weight: 700;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 8px 22px rgba(20, 30, 90, .18);
+  transition: all .25s;
+}
+.btn.ghost { background: var(--panel); color: var(--fg); border-color: var(--line); box-shadow: none; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(214, 238, 122, .35); }
+.btn.ghost:hover { border-color: var(--accent); box-shadow: none; }
+
+
+.planet {
+  position: absolute; left: 50%; bottom: -126vw; transform: translateX(-50%);
+  width: 150vw; height: 150vw; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle at 50% 0%, #4f8bff 0, #1c3d96 28%, #0a1440 62%);
+  box-shadow: 0 -8px 80px 16px rgba(130, 195, 255, .5), inset 0 14px 40px rgba(190, 235, 255, .65);
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.skill-card { padding: 1.9rem; transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease); }
+.skill-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow); }
+.skill-card .num { color: var(--muted); }
+.skill-card svg {
+  display: block; width: 60px; height: 60px; margin: 1.6rem 0;
+  fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.skill-card h3 { margin-bottom: .3rem; }
+.skill-card p { color: var(--muted); }
+
+/* =========================================================
+   TECH STACK
+   ========================================================= */
+.stack { display: grid; gap: 1rem; }
+.stack .row { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; align-items: center; padding: 1.4rem 1.9rem; }
+.stack h3 { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+/* =========================================================
+   HIGHLIGHTS (scroll deck)
+   Slides share the folder look (see COLORED CARDS above).
+   ========================================================= */
+#reel { padding: 0; }
+.pin { position: sticky; top: 100px; }
+.reel-panel { padding: clamp(1.4rem, 3vw, 2.2rem); }
+.reel-panel h2 { margin-bottom: 1.2rem; }
+.stage {
+  position: relative; overflow: hidden;
+  height: min(440px, 54vh); perspective: 1400px;
+  border-radius: var(--r-md); background: rgba(255, 255, 255, .07);
+}
+.slide {
+  position: absolute; left: 50%; top: 50%;
+  width: min(84%, 460px); aspect-ratio: 16 / 10; min-height: 250px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: .6rem;
+  padding: 1.2rem 1.6rem; border-radius: var(--r-lg);
+  will-change: transform, opacity;
+}
+.s-top { display: flex; justify-content: space-between; opacity: .75; }
+.s-title { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.s-bottom { display: grid; gap: .7rem; }
+.s-desc { font-size: .95rem; line-height: 1.4; opacity: .88; max-width: 34ch; }
+.slide .tags { gap: .5rem; }
+.hint { text-align: center; color: var(--muted); margin-top: .9rem; }
+
+/* =========================================================
+   PROJECTS (file cabinet)
+   Colors come from the shared palette in script.js.
+   ========================================================= */
+.tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 4px; }
+.tabbtn {
+  flex: none; height: 36px; padding: 0 2.1rem 0 1.2rem;
+  border: 0; cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  opacity: .6; transition: opacity .2s, height .2s;
+}
+.tabbtn:hover { opacity: .88; }
+.tabbtn[aria-selected="true"] { opacity: 1; height: 44px; }
+
+.folder {
+  border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg);
+  padding: 2.5rem; min-height: 370px;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.4rem; align-items: stretch;
+  transition: background .3s, color .3s;
+}
+.folder > div:first-child { display: flex; flex-direction: column; justify-content: center; }
+.folder .date { opacity: .75; }
+.folder h3 { font-size: clamp(2.3rem, 5vw, 3.3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: .5rem 0 .8rem; }
+.folder p { opacity: .88; max-width: 36ch; }
+.folder .tags { margin: 1.2rem 0; }
+.folder .view { align-self: flex-start; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.shot {
+  position: relative; min-height: 270px; border-radius: var(--r-md);
+  border: 2px dashed currentColor;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .12);
+}
+.shot.has-img { border: 0; }
+.shot img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-md); display: block; }  /* contain = whole screenshot visible; change to cover to fill the box (crops edges) */
+
+/* =========================================================
+   CONTACT / GROUND
+   ========================================================= */
+#contact { padding-bottom: 0; }
+.contact { text-align: center; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; }
+.contact > .mono { color: var(--muted); }
+.contact .big {
+  display: block; margin: 1rem 0 2rem;
+  font-size: clamp(1.8rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15;
+  color: var(--fg); text-decoration: none; word-break: break-word; transition: color .2s;
+}
+.contact .big:hover { color: var(--hover); }
+.contact .links { display: flex; gap: 1rem; justify-content: center; }
+.contact .links a {
+  color: var(--fg); text-decoration: none; font-weight: 700;
+  padding: .55rem 1.5rem; border-radius: var(--r-pill); border: 1px solid var(--line);
+  transition: all .25s;
+}
+.contact .links a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.hill { position: relative; height: 190px; margin-top: 3rem; overflow: hidden; z-index: 2; }
+.hill::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -130px; height: 240px; background: #2a5058; border-radius: 50% 50% 0 0; }
+.hill::after { content: ""; position: absolute; left: -30%; width: 90%; bottom: -150px; height: 220px; background: #1c3c45; border-radius: 50% 50% 0 0; }
+.copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 1.2rem; text-align: center; color: rgba(255, 255, 255, .8); }
+
+/* =========================================================
+   ABOUT ME
+   ========================================================= */
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: stretch; }
+.about-text { padding: clamp(1.6rem, 4vw, 2.4rem); }
+.about-text p { color: var(--muted); margin-bottom: 1rem; }
+.about-text p:first-child { color: var(--fg); font-size: 1.3rem; font-weight: 700; line-height: 1.45; }
+.about-text p:last-child { margin-bottom: 0; }
+.facts { padding: clamp(1.6rem, 4vw, 2.2rem); display: grid; gap: 1.3rem; align-content: center; }
+.fact small { display: block; color: var(--muted); margin-bottom: .1rem; }
+.fact b { font-size: 1.15rem; font-weight: 800; }
+.stack { margin-top: 2rem; }
+
+/* =========================================================
+   EDUCATIONAL ATTAINMENT
+   ========================================================= */
+.edu { display: grid; gap: 1rem; }
+.edu-row { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; align-items: center; padding: 1.5rem 1.9rem; }
+.edu-row .when { color: var(--muted); }
+.edu-row h3 { font-size: 1.3rem; margin-bottom: .1rem; }
+.edu-row p { color: var(--muted); }
+.edu-row.current { border-color: var(--accent); }
+.edu-row.current .when { color: var(--accent); }
+
+.affil { margin-top: 2.5rem; }
+.affil > h3 { color: var(--muted); font-size: .85rem; margin-bottom: 1rem; }
+.affil-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.affil-card { padding: 1.2rem 1.5rem; }
+.affil-card b { display: block; font-size: 1.1rem; font-weight: 800; }
+.affil-card p { color: var(--muted); font-size: .95rem; }
+
+/* =========================================================
+   GOALS IN LIFE
+   ========================================================= */
+.goal { padding: clamp(1.8rem, 5vw, 3.2rem); }
+.goal-quote {
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 800;
+  line-height: 1.25; letter-spacing: -.02em; max-width: 28ch; margin-bottom: 2rem;
+}
+.goal-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.goal-step {
+  padding: 1.3rem 1.4rem; border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .55); border: 1px solid var(--edge);
+}
+.goal-step .num { color: var(--accent); }
+.goal-step h3 { font-size: 1.15rem; margin: .3rem 0 .3rem; }
+.goal-step p { color: var(--muted); font-size: .98rem; }
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width: 560px) { .logo { display: none; } .nav-inner { justify-content: center; } }
+@media (max-width: 800px) {
+  .nav-inner { padding: .55rem 1rem; }
+  .nav nav { gap: .9rem; }
+  #hero { padding-top: 6.5rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 3rem; justify-items: center; text-align: center; }
+  .hero-text .layer, .cta { justify-content: center; }
+  .lede { margin: 0 auto; }
+  .porthole { width: 250px; }
+  .patrick { width: 115px; right: -30px; bottom: -22px; }
+  .cards, .about, .goal-steps { grid-template-columns: 1fr; }
+  .nav nav { gap: .6rem; font-size: .72rem; }
+  .stack .row, .edu-row { grid-template-columns: 1fr; gap: .7rem; }
+  .folder { grid-template-columns: 1fr; padding: 1.5rem; }
+  .shot { min-height: 170px; }
+  .hud { min-width: 0; padding: .5rem .7rem; }
+  .hud small, .gauge { display: none; }
+  .planet { width: 220vw; height: 220vw; bottom: -196vw; }
+  body::before, body::after { filter: blur(34px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .patrick, .aurora, .meteor, .status i, h1, h1::after, body::before, body::after { animation: none; }
+  body::before, body::after { opacity: .3; }
+  .sketch path { animation: none; stroke-dashoffset: 0; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   INTRO LOADER
+   ========================================================= */
+html.intro-lock { overflow: hidden; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(120% 90% at 50% 100%, #1a2a7a 0%, #0a0d33 45%, #000207 100%);
+  transition: opacity .9s ease .25s, transform 1.2s cubic-bezier(.7, 0, .2, 1), visibility 0s 1.5s;
+  /* safety net: if the script ever fails, the intro hides itself */
+  animation: introFailsafe .01s 9s forwards;
+}
+.intro.done { opacity: 0; transform: scale(1.3); visibility: hidden; pointer-events: none; }
+@keyframes introFailsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.intro-aurora {
+  position: absolute; left: 0; right: 0; top: -10%; height: 70vh; pointer-events: none;
+  mix-blend-mode: screen; filter: blur(44px); opacity: .9;
+  background:
+    radial-gradient(60% 80% at 25% 40%, rgba(110, 255, 205, .3), transparent 70%),
+    radial-gradient(50% 70% at 75% 30%, rgba(190, 130, 255, .32), transparent 70%);
+  animation: sway 14s ease-in-out infinite alternate;
+}
+
+/* the planet rises from below while it loads */
+.intro-planet {
+  position: absolute; left: 50%; bottom: -126vw; width: 150vw; height: 150vw; border-radius: 50%;
+  transform: translate(-50%, 18vw);
+  background: radial-gradient(circle at 50% 0%, #4f8bff 0, #1c3d96 28%, #0a1440 62%);
+  box-shadow: 0 -8px 80px 16px rgba(130, 195, 255, .5), inset 0 14px 40px rgba(190, 235, 255, .65);
+  animation: planetRise 3.4s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+@keyframes planetRise { to { transform: translate(-50%, 0); } }
+
+.intro-core { position: relative; display: grid; justify-items: center; text-align: center; padding: 0 1rem; }
+.intro-core .layer { margin-bottom: .6rem; opacity: 0; animation: fadeUp .8s ease .2s forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.intro-orbit {
+  position: absolute; left: 50%; top: 42%; width: min(96vw, 900px);
+  transform: translate(-50%, -50%) rotate(-12deg); pointer-events: none; overflow: visible;
+  opacity: 0; animation: fadeUp 1.2s ease .6s forwards;
+}
+.intro-orbit path { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.intro-orbit circle { fill: var(--lime); filter: drop-shadow(0 0 8px var(--lime)); }
+
+.intro-name {
+  display: flex; font-size: clamp(3.6rem, 15vw, 9rem);
+  font-weight: 800; letter-spacing: -.035em; line-height: 1.05;
+  filter: drop-shadow(0 0 24px rgba(170, 150, 255, .45));
+}
+.intro-name span {
+  display: inline-block; opacity: 0;
+  background: linear-gradient(100deg, #fff 0%, #f1f3ff 30%, #d9c8ff 52%, #b9f5e0 74%, #fff 100%);
+  background-size: 700% 100%; background-position: calc(var(--i) * 16.6%) 50%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: letterIn .9s cubic-bezier(.2, .8, .2, 1) forwards;
+  animation-delay: calc(.5s + var(--i) * .1s);
+}
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(.45em) scale(.7); filter: blur(14px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.intro-name::after {
+  content: ""; align-self: flex-start; width: .2em; height: .2em; margin: .1em 0 0 .1em;
+  background: #fff; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: starIn .6s ease 1.5s both, twinkle 3.2s ease-in-out 2.1s infinite;
+}
+@keyframes starIn { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+
+.intro-bar {
+  width: min(320px, 70vw); height: 4px; margin-top: 2rem; border-radius: 4px;
+  background: rgba(255, 255, 255, .18); overflow: visible;
+}
+.intro-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+.intro-count { margin-top: .8rem; color: var(--muted); }
+.intro-skip { margin-top: 1.6rem; font-size: .7rem; color: var(--muted); opacity: .55; }
+
+/* hero fades in as the intro lifts away */
+.hero-grid { transition: opacity 1s ease .35s, transform 1s ease .35s; }
+.intro-lock .hero-grid { opacity: 0; transform: translateY(24px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-aurora, .intro-planet, .intro-name::after { animation: none; }
+  .intro-planet { transform: translate(-50%, 0); }
+  .intro-name span, .intro-orbit, .intro-core .layer { animation: none; opacity: 1; }
+  .intro-name::after { opacity: 1; }
+
+  
+}
+
+/* =========================================================
+   INTRO ROCKET (one stray, flies on a curve; motion is driven by script.js)
+   ========================================================= */
+.intro-rockets { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.rkt svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rkt .flame { transform-box: fill-box; transform-origin: 50% 0; animation: flicker .12s ease-in-out infinite alternate; }
+@keyframes flicker { from { transform: scaleY(.75); } to { transform: scaleY(1.25); } }
+
+.rkt.stray {
+  position: absolute; left: 0; top: 0; width: 38px;
+  margin: -43px 0 0 -19px; opacity: 0; will-change: transform, opacity;
+}
+/* smoky trail behind the rocket */
+.rkt.stray::after {
+  content: ""; position: absolute; left: 50%; top: 96%;
+  width: 5px; height: 200px; transform: translateX(-50%); border-radius: 5px;
+  background: linear-gradient(rgba(255, 210, 170, .75), rgba(255, 255, 255, .15) 45%, transparent);
+  filter: blur(1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rkt.stray { display: none; }
+  .rkt .flame { animation: none; }
+}
